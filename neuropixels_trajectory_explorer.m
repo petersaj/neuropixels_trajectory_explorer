@@ -104,8 +104,12 @@ ccf_translation_tform = eye(4)+[zeros(3,4);-bregma_ccf,0];
 scale = [0.952,-1.031,0.885]./100; % [ML,AP,DV]
 ccf_scale_tform = eye(4).*[scale,1]';
 
-% (rotation values from IBL estimate)
-ap_rotation = 5; % tilt the CCF 5 degrees nose-up
+% (rotation values from IBL estimate: ~5 deg between planned and histology
+% probe angles, measured in the unscaled CCF (IBL et al. 2025, eLife, Fig 2f).
+% The rotation here is applied after the scaling above, which squashes DV
+% more than AP, so 5 deg here would only be 4.3 deg in the CCF; 5.82 deg here
+% reproduces the IBL 5 deg in the CCF)
+ap_rotation = 5.82; % tilt the CCF nose-up (= 5 deg in the unscaled CCF)
 ccf_rotation_tform = ...
     [1 0 0 0; ...
     0 cosd(ap_rotation) -sind(ap_rotation) 0; ...
